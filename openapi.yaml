@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info:
+  title: Microservicio Optimizador de Inversiones
+  version: 1.0.0
+paths:
+  /optimizar:
+    post:
+      summary: Optimiza la selección de proyectos de inversión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptimizacionRequest'
+      responses:
+        '200':
+          description: Respuesta exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OptimizacionResponse'
+components:
+  schemas:
+    OptimizacionRequest:
+      type: object
+      properties:
+        capacidad:
+          type: integer
+        objetos:
+          type: array
+          items:
+            $ref: '#/components/schemas/ObjetoInversion'
+    ObjetoInversion:
+      type: object
+      properties:
+        nombre:
+          type: string
+        peso:
+          type: integer
+        ganancia:
+          type: integer
+    OptimizacionResponse:
+      type: object
+      properties:
+        seleccionados:
+          type: array
+          items:
+            type: string
+        ganancia_total:
+          type: integer
+        peso_total:
+          type: integer
